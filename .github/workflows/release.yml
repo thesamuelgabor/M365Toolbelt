@@ -1,0 +1,30 @@
+name: Release
+
+# Push a tag like v1.0.1 (same as "version" in app.json) to publish a release with a ready-to-use ZIP.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ZIP and publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $v = $tag.TrimStart('v')
+          $app = Get-Content app.json -Raw | ConvertFrom-Json
+          if ($app.version -ne $v) { throw "app.json version $($app.version) does not match tag $tag" }
+          New-Item -ItemType Directory out/M365Toolbelt | Out-Null
+          Get-ChildItem -Force | Where-Object { $_.Name -notin '.git', '.github', 'docs', 'build', 'out' } |
+            Copy-Item -Destination out/M365Toolbelt -Recurse
+          Compress-Archive out/M365Toolbelt "M365Toolbelt-$v.zip"
+          gh release create $tag "M365Toolbelt-$v.zip" --title "M365 Toolbelt $v" --generate-notes

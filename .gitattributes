@@ -1,0 +1,8 @@
+# Windows line endings for scripts (Windows PowerShell 5.1 friendly)
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.cmd  text eol=crlf
+*.json text eol=crlf
+*.md   text eol=lf
+*.png  binary
+*.ico  binary

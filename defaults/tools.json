@@ -1,0 +1,84 @@
+[
+  {
+    "id": "intune-management",
+    "name": "Intune Management",
+    "author": "Micke-K",
+    "category": "Intune",
+    "description": "Export, import, compare and document Intune and Entra ID configuration with a full GUI.",
+    "host": "powershell",
+    "icon": "intune",
+    "color": "#0EA5E9",
+    "iconFile": "Intune.ico",
+    "url": "https://github.com/Micke-K/IntuneManagement",
+    "source": {
+      "type": "github",
+      "repo": "Micke-K/IntuneManagement"
+    },
+    "launch": {
+      "file": "Start-IntuneManagement.ps1"
+    }
+  },
+  {
+    "id": "device-offboarding-manager",
+    "name": "Device Offboarding Manager",
+    "author": "ugurkocde",
+    "category": "Intune",
+    "description": "Bulk offboard devices from Intune, Autopilot and Entra ID with a modern GUI.",
+    "host": "pwsh",
+    "icon": "offboard",
+    "color": "#F43F5E",
+    "url": "https://github.com/ugurkocde/DeviceOffboardingManager",
+    "requires": [
+      "MgGraphCommunity"
+    ],
+    "source": {
+      "type": "psgallery-script",
+      "name": "DeviceOffboardingManager"
+    },
+    "launch": {
+      "file": "DeviceOffboardingManager.ps1"
+    }
+  },
+  {
+    "id": "graph-console",
+    "name": "Microsoft Graph console",
+    "author": "M365 Toolbelt",
+    "category": "Consoles",
+    "description": "PowerShell 7 signed in to Microsoft Graph, ready for Get-Mg* cmdlets.",
+    "host": "pwsh",
+    "icon": "graph",
+    "color": "#6366F1",
+    "url": "https://learn.microsoft.com/powershell/microsoftgraph/",
+    "requires": [
+      "Microsoft.Graph.Authentication"
+    ],
+    "source": {
+      "type": "none"
+    },
+    "launch": {
+      "command": "Connect-MgGraph -Scopes 'User.Read.All','Group.Read.All','DeviceManagementManagedDevices.Read.All' -NoWelcome; Get-MgContext | Format-List Account, TenantId, Scopes",
+      "noExit": true
+    }
+  },
+  {
+    "id": "exchange-online-console",
+    "name": "Exchange Online console",
+    "author": "M365 Toolbelt",
+    "category": "Consoles",
+    "description": "PowerShell 7 signed in to Exchange Online.",
+    "host": "pwsh",
+    "icon": "mail",
+    "color": "#3B82F6",
+    "url": "https://learn.microsoft.com/powershell/exchange/exchange-online-powershell",
+    "requires": [
+      "ExchangeOnlineManagement"
+    ],
+    "source": {
+      "type": "none"
+    },
+    "launch": {
+      "command": "Connect-ExchangeOnline -ShowBanner:$false",
+      "noExit": true
+    }
+  }
+]

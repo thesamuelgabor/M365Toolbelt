@@ -1,0 +1,4 @@
+# per-user data created at runtime
+user/
+tools/
+*.log

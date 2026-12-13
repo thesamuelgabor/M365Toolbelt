@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Include *.ps1, *.psm1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $failed = $true; $errors | ForEach-Object { Write-Host "::error file=$($_.Extent.File),line=$($_.Extent.StartLineNumber)::$($_.Message)" } }
+          }
+          if ($failed) { exit 1 }
+
+      - name: JSON files are valid
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse -Filter *.json | ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json | Out-Null; "$($_.Name) OK" }
+
+      - name: Catalog entries are complete
+        shell: pwsh
+        run: |
+          $ids = @{}
+          foreach ($t in (Get-Content defaults/catalog.json -Raw | ConvertFrom-Json)) {
+            foreach ($f in 'id', 'name', 'author', 'category', 'description', 'host', 'icon', 'url', 'source', 'launch') {
+              if (-not $t.$f) { throw "Catalog entry '$($t.id)' is missing '$f'" }
+            }
+            if ($ids[$t.id]) { throw "Duplicate id '$($t.id)'" }
+            $ids[$t.id] = 1
+          }
+          "Catalog OK ($($ids.Count) tools)"
+
+      - name: PSScriptAnalyzer (errors only)
+        shell: pwsh
+        run: |
+          Install-PSResource PSScriptAnalyzer -TrustRepository -Quiet
+          $r = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }

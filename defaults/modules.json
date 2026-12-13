@@ -1,0 +1,12 @@
+[
+  { "name": "Microsoft.Graph",                        "host": "pwsh",       "enabled": true,  "description": "Microsoft Graph PowerShell SDK (v1.0). About 40 sub-modules, the first install takes a few minutes." },
+  { "name": "ExchangeOnlineManagement",               "host": "pwsh",       "enabled": true,  "description": "Exchange Online and Security & Compliance (Connect-ExchangeOnline, Connect-IPPSSession)." },
+  { "name": "MicrosoftTeams",                         "host": "pwsh",       "enabled": true,  "description": "Microsoft Teams administration (Connect-MicrosoftTeams)." },
+  { "name": "IntuneWin32App",                         "host": "pwsh",       "enabled": true,  "description": "Package and upload Win32 apps to Intune." },
+  { "name": "WindowsAutopilotIntune",                 "host": "pwsh",       "enabled": true,  "description": "Manage Autopilot devices and profiles via Microsoft Graph." },
+  { "name": "Microsoft.Graph.Beta",                   "host": "pwsh",       "enabled": false, "description": "Microsoft Graph SDK for the beta endpoint. Large - enable only if you need beta cmdlets." },
+  { "name": "Microsoft.Entra",                        "host": "pwsh",       "enabled": false, "description": "Microsoft Entra PowerShell (successor of the AzureAD module)." },
+  { "name": "PnP.PowerShell",                         "host": "pwsh",       "enabled": false, "description": "SharePoint Online / PnP. Requires your own app registration in Entra ID." },
+  { "name": "Microsoft.Online.SharePoint.PowerShell", "host": "powershell", "enabled": false, "description": "SharePoint Online Management Shell (Connect-SPOService)." },
+  { "name": "Az.Accounts",                            "host": "pwsh",       "enabled": false, "description": "Azure sign-in. Add other Az.* modules as needed." }
+]
