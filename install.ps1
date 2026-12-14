@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Installs M365 Toolbelt for the current user.
 

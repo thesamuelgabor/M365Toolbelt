@@ -22,6 +22,12 @@ jobs:
           }
           if ($failed) { exit 1 }
 
+      - name: install.ps1 is plain ASCII (needed for "irm ... | iex" in Windows PowerShell 5.1)
+        shell: pwsh
+        run: |
+          $b = [IO.File]::ReadAllBytes('install.ps1')
+          if ($b | Where-Object { $_ -gt 127 }) { throw 'install.ps1 must be ASCII only, without a BOM' }
+
       - name: JSON files are valid
         shell: pwsh
         run: |
