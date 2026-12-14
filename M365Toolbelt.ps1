@@ -1341,7 +1341,7 @@ function Build-HelpPage {
     )
     Add-HelpCard 'Move to a new PC' 0xE8AB @(
         'Copy the M365 Toolbelt folder (or the release ZIP) to the new PC and double-click Install.cmd. Or install straight from GitHub:'
-        '`& ([scriptblock]::Create((irm https://raw.githubusercontent.com/thesamuelgabor/M365Toolbelt/main/install.ps1))) -Repo thesamuelgabor/M365Toolbelt'
+        '`irm https://thesamuelgabor.github.io/M365Toolbelt/install.ps1 | iex'
         'To bring your own tool list along, keep it in a synced folder: Settings → Sync your tool list.'
     )
     Add-HelpCard 'Where things live' 0xE8B7 @(

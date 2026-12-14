@@ -51,7 +51,7 @@ M365 Toolbelt keeps them all on one belt:
 **Option 1: from GitHub (one line).** Open Windows PowerShell and run:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/thesamuelgabor/M365Toolbelt/main/install.ps1))) -Repo thesamuelgabor/M365Toolbelt
+irm https://thesamuelgabor.github.io/M365Toolbelt/install.ps1 | iex
 ```
 
 **Option 2: from a ZIP.** Download the latest [release](../../releases), unzip it and double-click **`Install.cmd`**.

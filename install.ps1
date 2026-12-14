@@ -18,15 +18,16 @@
 
 .EXAMPLE
     # straight from GitHub
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/thesamuelgabor/M365Toolbelt/main/install.ps1))) -Repo thesamuelgabor/M365Toolbelt
+    irm https://thesamuelgabor.github.io/M365Toolbelt/install.ps1 | iex
 #>
 param(
-    [string]$Repo = '',                               # owner/M365Toolbelt - used when not run from a local copy
+    [string]$Repo = 'thesamuelgabor/M365Toolbelt',    # GitHub repo, used when not run from a local copy
     [string]$Ref = 'main',                            # branch or tag to install from GitHub
     [string]$InstallPath = (Join-Path $env:LOCALAPPDATA 'M365Toolbelt'),
     [switch]$SkipSetup                                # only copy files, do not install modules/tools
 )
 
+$previousEap = $ErrorActionPreference   # restored at the end (the script may run in your console via iex)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 if ($PSVersionTable.PSEdition -ne 'Core') {
@@ -90,3 +91,4 @@ if ($SkipSetup) {
 
 Write-Host ''
 Write-Host 'M365 Toolbelt is ready. Start it from the desktop or the Start menu.' -ForegroundColor Green
+$ErrorActionPreference = $previousEap
